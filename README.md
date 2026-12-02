@@ -6,8 +6,8 @@
 
 ### 不换编辑器，用你自己的模型。
 
-**首推 Devin，同时支持 Cursor / Windsurf / Kiro / VS Code。**
-接入任意 OpenAI / Claude 兼容接口，聊天、补全、Agent、工具调用全部照常工作。
+**优先适配 Devin，也支持 Cursor、Windsurf、Kiro 和 VS Code。**
+接入你常用的 OpenAI 或 Claude 兼容接口，不必逐个修改编辑器设置；聊天、补全、Agent 和工具调用照常使用。
 
 [![Release](https://img.shields.io/github/v/release/HyperClockUp/Coday?style=flat-square&color=2f6bff)](https://github.com/HyperClockUp/Coday/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/HyperClockUp/Coday/total?style=flat-square&color=22c55e)](https://github.com/HyperClockUp/Coday/releases)
@@ -15,11 +15,11 @@
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2B-0078d4?style=flat-square)
 ![BYOK](https://img.shields.io/badge/BYOK-OpenAI%20%7C%20Claude-8b5cf6?style=flat-square)
 
-**[下载最新版](https://github.com/HyperClockUp/Coday/releases/latest)** · [快速开始](#快速开始) · [核心能力](#核心能力) · [常见问题](#常见问题) · [English](./README.en.md)
+**[下载最新版](https://github.com/HyperClockUp/Coday/releases/latest)** · [快速开始](#快速开始) · [核心能力](#核心能力) · [常见问题](#常见问题) · [产品主页](https://coday.tokenflow.run/) · [English](./README.en.md)
 
 <br />
 
-<img src="docs/assets/home.png" alt="Coday 首页：IDE 管理、中继配置、用量与 Devin 全家桶" width="820" />
+<img src="docs/assets/home.png" alt="Coday 控制台：连接状态、IDE 管理、用量统计与常用功能" width="360" />
 
 </div>
 
@@ -32,8 +32,8 @@
 - 明明自己有 API Key、有中转站、有公司网关，编辑器偏偏只认它自家的地址
 - 三四个编辑器轮着用，每个都要重新配一遍提示词和规则
 
-**Coday 一次解决。** 在本机起一个透明代理，接住编辑器发出的 AI 请求，翻译成你要的协议，转发到你指定的上游。
-编辑器那边什么都不用改：照样聊天，照样补全，照样跑 Agent 和工具调用。
+**Coday 把这些步骤放到一处处理。** 它会在你的电脑上运行一个本地转接服务，接住编辑器发出的 AI 请求，转换成所选接口支持的格式，再转发到你指定的 API。
+编辑器不用逐个修改地址，原有的聊天、代码补全、Agent 和工具调用照常工作。
 
 ```
 Devin    ┐
@@ -42,7 +42,7 @@ Windsurf │      协议转换 / 模型注入 / 多源路由
 Kiro     ┘
 ```
 
-## 为什么值得一试
+## 为什么用 Coday
 
 | | 编辑器自带模型 | 手动改 base_url | **Coday** |
 |---|---|---|---|
@@ -56,15 +56,15 @@ Kiro     ┘
 
 ## 核心能力
 
-### Devin 全家桶（首推）
+### Devin 常用功能
 不只是接管流量，Devin 相关的能力集中在一个面板里：
 
 | 功能 | 做什么 |
 |---|---|
-| 快速上下文 | 自动复用你本地的 Devin 登录，代码库检索无需额外配置 |
-| Devin Tab 补全 | 走官方 GetTab Supercomplete，用你自己的账号凭证 |
-| CLI 提示词改写 | 等长改写本机 Devin CLI / Devin Local / ACP 的系统提示词并注入 AGENTS.md，支持一键回滚 |
-| Devin 汉化 | 界面文案换成简体中文，语言包等四层落地，可一键还原 |
+| 快速上下文 | 使用本机已有的 Devin 登录信息搜索代码库，不用重复配置 |
+| Devin Tab 补全 | 使用 Devin 官方 Tab 补全服务和你自己的账号 |
+| CLI 提示词调整 | 管理本机 Devin CLI、Devin Local 和 ACP 使用的系统提示词，可加入 AGENTS.md，并支持一键还原 |
+| Devin 汉化 | 将 Devin 界面切换为简体中文，需要时可以还原 |
 
 其余编辑器同样支持接管，见下方。
 
@@ -75,8 +75,10 @@ Kiro     ┘
   <img src="docs/assets/demo-takeover.gif" alt="一键接管各编辑器" width="700" />
 </p>
 
-### 自选模型与 API 源
-粘贴接口地址和 Key，一键同步上游模型列表。显示名、价格标签、自定义模型都能改，支持任意 OpenAI 兼容或 Anthropic 协议接口，随时切换当前源。
+### 使用自己的模型和 API
+填入接口地址和 API Key，即可同步可用模型。你可以修改模型名称、添加价格标签或创建自定义模型，也可以随时切换 API 源。
+
+支持 OpenAI 兼容接口和 Anthropic（Claude）协议接口。
 
 <p align="center">
   <img src="docs/assets/models.webp" alt="中继配置：模型列表、模型测试、多源故障转移与提示缓存" width="440" />
@@ -85,12 +87,12 @@ Kiro     ┘
 ### 多源故障转移
 当前源限流、报错或不可达时，自动切到下一个可用源，对话不被打断。默认关闭，按需开启。
 
-### 跨 IDE Skills 感知
-自动读取各家编辑器的项目规则文件，换编辑器不丢项目上下文：
+### 项目规则不用重复配置
+Coday 可以读取各编辑器常用的项目规则文件。切换编辑器时，不用重新复制项目约定：
 
 `.windsurfrules` · `.cursor/rules/` · `.kiro/steering/` · `CLAUDE.md` · `.devin/`
 
-### 自定义人设
+### 每个编辑器单独设置提示词
 每个编辑器单独设置系统提示词，两种方式：
 
 - **替换**：用你的提示词替换编辑器自带的（工具调用、工作目录等必要内容仍会保留）
@@ -98,11 +100,11 @@ Kiro     ┘
 
 随时可恢复默认。
 
-### 远程开发（Remote-SSH）
-编辑器通过 Remote-SSH 连远端时，语言服务和 AI 流量都跑在远端，本地代理够不着。Coday 通过反向 SSH 隧道把流量接回本机，路由和模型注入照常生效。目前支持 Linux 远端。
+### 远程 SSH 开发
+使用 Remote-SSH 时，编辑器和 AI 请求可能在远端运行，普通本地代理无法直接接管。Coday 会通过 SSH 隧道把请求带回本机处理。目前支持 Linux 远端主机。
 
 ### 看得见，算得清
-内置请求控制台、用量统计、证书与拦截诊断。中继到底通不通、每个请求花了多少，不用猜。
+内置请求记录、用量统计，以及证书和连接诊断。你可以查看请求是否经过 Coday、用了多少 Token，也能在连接异常时找到排查入口。
 
 ### 还有这些细节
 - 图像生成可单独指定出图源
@@ -123,19 +125,19 @@ Kiro     ┘
 ## 常见问题
 
 **我的请求会发到哪里？**
-经本机 Coday 代理转换后，发往你在界面里选定的 API 源（内置源，或你自己填写的接口）。对数据流向敏感的话，建议使用你自己的接口地址。
+请求先经过你电脑上的 Coday，再转发到界面中选定的 API 源。你可以使用内置源，也可以填写自己的接口地址；如果对数据流向有要求，请确认所选 API 源符合你的需要。
 
 **为什么要安装 CA 证书？**
-编辑器的 AI 请求是 HTTPS 加密的，Coday 需要本地 CA 来解密、转换协议后再转发。证书只在本机使用，可在系统证书管理中查看与移除。
+编辑器的 AI 请求使用 HTTPS 加密。Coday 需要本机 CA 证书，才能在本机处理请求、转换接口格式并转发。证书安装在你的电脑上，可在系统证书管理中查看或移除。
 
 **支持哪些模型和接口？**
-任意 OpenAI 兼容（Chat Completions / Responses）或 Claude（Anthropic）协议的接口。
+支持 OpenAI 兼容接口（Chat Completions 或 Responses）和 Claude（Anthropic）协议接口。具体模型是否可用，也取决于你选择的 API 服务。
 
 **支持 macOS / Linux 吗？**
 客户端目前只支持 Windows 10 x64 及以上；远程开发场景支持 Linux 远端主机。
 
-**装完编辑器连不上网怎么办？**
-先看内置网络诊断页里的证书与拦截状态；仍无法解决，请加入下方交流群或提 Issue。
+**安装后编辑器连不上网怎么办？**
+先打开 Coday 的诊断页面，检查证书和连接状态；也可以断开 Coday 接管，恢复编辑器原来的网络路径。仍未解决的话，请提交 [Issue](https://github.com/HyperClockUp/Coday/issues)。
 
 ## 最近更新
 
