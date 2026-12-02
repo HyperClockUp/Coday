@@ -139,6 +139,11 @@ Check the certificate and interception status on the built-in diagnostics page. 
 
 ## What's new
 
+### v0.8.7
+- Antigravity is now generally available, with built-in sign-in and customizable account identity.
+- Choose the model's reasoning strength and chat mode, view your plan name, and manage Model Quota.
+- Fixed routing issues and reduced interface motion.
+
 ### v0.8.2
 - **One-click Devin sign-in**: built-in OAuth flow, no more copying a session token by hand
 - **Official Devin web search**: runs on the Devin account already in your pool, so no third-party search key
