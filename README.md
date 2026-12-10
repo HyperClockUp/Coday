@@ -6,7 +6,7 @@
 
 ### 不换编辑器，用你自己的模型。
 
-**优先适配 Devin，也支持 Cursor、Windsurf、Kiro 和 VS Code。**
+**优先适配 Devin，也支持 Cursor、Windsurf、Kiro、Antigravity 和 VS Code。**
 接入你常用的 OpenAI 或 Claude 兼容接口，不必逐个修改编辑器设置；聊天、补全、Agent 和工具调用照常使用。
 
 [![Release](https://img.shields.io/github/v/release/HyperClockUp/Coday?style=flat-square&color=2f6bff)](https://github.com/HyperClockUp/Coday/releases/latest)
